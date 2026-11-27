@@ -37,6 +37,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # The build tooling belongs in the repository, not on the public site.
+      # "path: ." uploads the whole checkout, so until 2026-11-27 the generator,
+      # its spec and its README were served from the site itself - exposing the
+      # local folder layout (C:\APP\servisap) for no reason. Deleting the
+      # folder here only affects this throwaway checkout, never the repository.
+      - name: Keep build tooling out of the published site
+        run: rm -rf tools
+
       - uses: actions/configure-pages@v6
 
       - uses: actions/upload-pages-artifact@v5
