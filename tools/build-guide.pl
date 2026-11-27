@@ -1,25 +1,32 @@
 use strict; use warnings;
 my $NL = chr(10); my $Q = chr(34); my $BS = chr(92);
 my @LANGS = qw(en sr hr de fr it es nl pl pt);
+
+# CRLF: Windows checkout sa core.autocrlf=true daje \r na kraju svakog reda.
+# Bez skidanja tog \r ARB regex ne poklapa NISTA (build pada sa "nema
+# engleskog za helpSec1Title"), a u guide-spec.txt bi zavrsno polje bilo
+# "0\r" -- istinito u Perlu -- pa bi SVAKA stavka dobila Premium znacku.
+# Nadjeno 27.11.2026; predlozak je vec imao svoju zamjenu \r\n -> \n.
+sub nocr { my $s = shift; $s =~ s/\r//g; return $s }
 my $ARBDIR = '../servisap/lib/core/l10n';
 
 # 1. prevodi iz aplikacije (sirova vrijednost je vec ispravno escapovana za JS)
 my %T;
 for my $l (@LANGS) {
   open(my $f,'<:encoding(UTF-8)',"$ARBDIR/app_$l.arb") or die "app_$l.arb: $!";
-  while (<$f>) { if (/^  "(helpSec[A-Za-z0-9]+)": "(.*)",?$/) { my ($k,$v)=($1,$2); $v =~ s/",?$//; $T{$l}{$k} = $v } }
+  while (<$f>) { $_ = nocr($_); if (/^  "(helpSec[A-Za-z0-9]+)": "(.*)",?$/) { my ($k,$v)=($1,$2); $v =~ s/",?$//; $T{$l}{$k} = $v } }
   close $f;
 }
 # 2. prevodi koji postoje samo na sajtu
 open(my $s,'<:encoding(UTF-8)','tools/site-strings.txt') or die $!;
-while (<$s>) { chomp; my ($l,$k,$v) = split /[|]{3}/, $_, 3; next unless defined $v; $T{$l}{$k} = $v }
+while (<$s>) { chomp; $_ = nocr($_); my ($l,$k,$v) = split /[|]{3}/, $_, 3; next unless defined $v; $T{$l}{$k} = $v }
 close $s;
 
 # 3. kostur
 my (@secs, $cur);
 open(my $p,'<:encoding(UTF-8)','tools/guide-spec.txt') or die $!;
 while (<$p>) {
-  chomp; next if /^#/ or /^\s*$/;
+  chomp; $_ = nocr($_); next if /^#/ or /^\s*$/;
   my @f = split /[|]/;
   if ($f[0] eq 'S') { $cur = { id=>$f[1], emoji=>$f[2], img=>$f[3], alt=>$f[4], star=>$f[5], kw=>$f[6], items=>[] }; push @secs, $cur }
   elsif ($f[0] eq 'I') { my ($kind,$name) = split /\s+/, $f[1], 2; push @{$cur->{items}}, { kind=>$kind, name=>$name, star=>$f[2] } }
@@ -27,7 +34,28 @@ while (<$p>) {
 close $p;
 
 sub key_of { my ($it,$suf) = @_; return $it->{kind} eq 'arb' ? $it->{name}.$suf : 'site'.ucfirst($it->{name}).$suf }
-sub en_of  { my $k = shift; my $v = $T{en}{$k} // die "nema engleskog za $k"; $v =~ s/\Q${BS}n\E/<br>/g; return $v }
+# Sirova ARB vrijednost je escapovana ZA JAVASCRIPT i takva ide u
+# guide-i18n.js. U HTML se, medjutim, mora odmotati: do 27.11.2026. se u
+# izvoru stranice vidjelo \"Counter 1\" umjesto "Counter 1". Nije se
+# primjecivalo jer applyLang() odmah prepise sadrzaj iz rjecnika, pa je
+# kosa crta ostajala samo u izvoru i za pretrazivace.
+#
+# Jedan prolaz, da \\ ne bude dvaput obradjeno: \n -> <br>, \" -> ",
+# \\ -> \, \uXXXX -> znak (takvih u helpSec niskama danas nema).
+sub en_of {
+  my $k = shift;
+  my $v = $T{en}{$k} // die "nema engleskog za $k";
+  $v =~ s{\\(u([0-9a-fA-F]{4})|.)}{
+      defined $2      ? chr(hex $2)
+    : $1 eq chr(110)  ? '<br>'
+    :                   $1
+  }ges;
+  return $v;
+}
+
+# Isti tekst kad ide u ATRIBUT (placeholder pretrage) — tu navodnik mora
+# biti escapovan za HTML, inace bi prekinuo atribut.
+sub en_attr { my $v = en_of(shift); $v =~ s/&/&amp;/g; $v =~ s/"/&quot;/g; return $v }
 my $BADGE = '<span class="premium-note">' . chr(0x2B50) x 5 . ' Premium</span>';
 
 # 4. bocni meni i glavni dio
@@ -143,7 +171,7 @@ $H =~ s{<div class="guide-header">.*?</div>}
        {'<div class="guide-header">' . $NL . '  <h1 data-i18n="siteGuideTitle">' . en_of('siteGuideTitle') . '</h1>' . $NL .
         '  <p data-i18n="siteGuideSubtitle">' . en_of('siteGuideSubtitle') . '</p>' . $NL . '</div>'}se or die 'nema guide-header';
 $H =~ s{(<input class="search-input" id="search" type="search" )placeholder="[^"]*"}
-       {$1 . 'data-i18n-ph="siteSearchPlaceholder" placeholder="' . en_of('siteSearchPlaceholder') . '"'}e or die 'nema search';
+       {$1 . 'data-i18n-ph="siteSearchPlaceholder" placeholder="' . en_attr('siteSearchPlaceholder') . '"'}e or die 'nema search';
 $H =~ s{<div class="sidebar-title">[^<]*</div>}
        {'<div class="sidebar-title" data-i18n="siteContents">' . en_of('siteContents') . '</div>'}e or die 'nema sidebar-title';
 

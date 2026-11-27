@@ -50,17 +50,21 @@ S|s8|🔔|assets/4.jpg|Reminders|0|reminders call sms offer new service personal
 I|arb helpSec8I1|0
 I|arb helpSec8I2|0
 I|arb helpSec8I3|0
-S|s9|📊|assets/3.jpg|Statistics|0|statistics premium charts revenue clients trend busiest day average
+S|s9|📊|assets/3.jpg|Statistics|0|statistics premium charts revenue clients trend busiest day average months without revenue
 I|arb helpSec9I1|0
 I|arb helpSec9I2|0
-S|s10|⚙️|assets/5.jpg|Working Hours Settings|0|settings company language theme backup restore premium password change account purchases recovery code ads
+I|arb helpSec9I3|0
+S|s10|⚙️|assets/5.jpg|Working Hours Settings|0|settings company language theme backup restore premium password change account purchases recovery code ads backup reminder privacy consent usage data
 I|arb helpSec10I1|0
 I|site workstationLimit|1
 I|arb helpSec10I2|0
+I|arb helpSec10I9|0
 I|arb helpSec10I3|0
 I|arb helpSec10I4|0
+I|arb helpSec10I10|0
 I|site noAds|1
 I|arb helpSec10I5|0
 I|arb helpSec10I6|0
 I|arb helpSec10I7|0
 I|arb helpSec10I8|0
+I|arb helpSec10I11|0
