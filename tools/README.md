@@ -28,7 +28,7 @@ Skripta ispiše koliko je jezika, ključeva, sekcija i stavki obradila.
 | Izlaz | Šta je |
 |---|---|
 | `guide.html` | gotova stranica |
-| `guide-i18n.js` | rječnik, 122 ključa × 10 jezika |
+| `guide-i18n.js` | rječnik, 130 ključeva × 10 jezika |
 
 ## Kad se šta mijenja
 
@@ -62,8 +62,13 @@ a ne `textContent`. Sadržaj je naš, ne dolazi od korisnika.
 
 ## Zamke
 
-- `tools/guide-template.html` je **CRLF**; skripta ga normalizuje na LF pri
-  čitanju. Obrasci koji traže prelom na kraju reda inače ne nađu ništa.
+- **Svi ulazi su CRLF** na Windows radnoj kopiji (`core.autocrlf=true`), pa
+  skripta skida `\r` pri čitanju — `nocr()` za ARB, `guide-spec.txt` i
+  `site-strings.txt`, a predložak ima svoju zamjenu `\r\n` → `\n`.
+  **Bez toga build pada** sa „nema engleskog za helpSec1Title", jer obrasci
+  koji traže prelom na kraju reda ne nađu ništa. Gore od pada: u
+  `guide-spec.txt` bi zadnje polje bilo `"0\r"`, što je u Perlu **istinito**,
+  pa bi **svaka** stavka dobila Premium značku. Nađeno 27.11.2026.
 - Sirova vrijednost iz ARB-a je **već ispravno escapovana za JavaScript**, pa se
   prenosi doslovno. Ne dirati escapovanje.
 - Poslije svake izmjene provjeriti u pregledaču bez prozora:
