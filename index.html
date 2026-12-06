@@ -486,6 +486,11 @@
         <div class="feat-title" data-i18n="feat_lang_title">10 Languages</div>
         <div class="feat-desc" data-i18n="feat_lang_desc">English, Serbian, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Croatian.</div>
       </div>
+      <div class="feat-card">
+        <div class="feat-icon">💱</div>
+        <div class="feat-title" data-i18n="feat_currency_title">100 Currencies</div>
+        <div class="feat-desc" data-i18n="feat_currency_desc">Pick your currency from a hundred, or type your own. Every record keeps the currency it was entered in, so totals are never mixed.</div>
+      </div>
     </div>
 
     <div class="section-header" style="margin-top:48px; margin-bottom:24px;">
@@ -624,6 +629,7 @@
           <li><span class="check">✓</span><span data-i18n="cmp_sms">SMS confirmation</span></li>
           <li><span class="check">✓</span><span data-i18n="cmp_pdf">PDF export</span></li>
           <li><span class="check">✓</span><span data-i18n="cmp_lang">10 languages</span></li>
+          <li><span class="check">✓</span><span data-i18n="cmp_currency">Currency saved per record</span></li>
           <li><span class="check">✓</span><span data-i18n="cmp_ads_free">Banner ads</span></li>
         </ul>
       </div>
@@ -697,6 +703,8 @@ const T = {
     feat_sms_title:'SMS Confirmation', feat_sms_desc:'Send appointment confirmations to clients directly from the app with one tap.',
     feat_pdf_title:'PDF & Share', feat_pdf_desc:'Generate a service details PDF and share via email, messaging or print.',
     feat_lang_title:'10 Languages', feat_lang_desc:'English, Serbian, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Croatian.',
+    feat_currency_title:'100 Currencies', feat_currency_desc:'Pick your currency from a hundred, or type your own. Every record keeps the currency it was entered in, so totals are never mixed.',
+    cmp_currency:'Currency saved per record',
     feat_invoice_title:'Premium Input Mode', feat_invoice_desc:'Line-item records with quantity, unit price and automatic VAT calculation.',
     feat_stats_title:'Visual Statistics', feat_stats_desc:'12+ charts: revenue trends, top clients, busiest days, average service value and more.',
     feat_backup_title:'Backup & Restore', feat_backup_desc:'Export all data to a file and restore it on any device. The app reminds you when it is time.',
@@ -732,6 +740,8 @@ const T = {
     feat_sms_title:'SMS potvrda', feat_sms_desc:'Pošaljite SMS potvrdu termina klijentu jednim tapovm.',
     feat_pdf_title:'PDF i deljenje', feat_pdf_desc:'Generisanje PDF radnog naloga i deljenje putem emaila ili štampanja.',
     feat_lang_title:'10 jezika', feat_lang_desc:'Srpski, engleski, nemački, francuski, španski, italijanski, portugalski, holandski, poljski, hrvatski.',
+    feat_currency_title:'Sto valuta', feat_currency_desc:'Izaberite valutu sa spiska od sto, ili upišite svoju. Svaki unos pamti valutu u kojoj je nastao, pa se zbirovi nikad ne mešaju.',
+    cmp_currency:'Valuta se pamti uz svaki unos',
     feat_invoice_title:'Premium unos', feat_invoice_desc:'Stavke sa količinom, jediničnom cenom i automatskim obračunom PDV-a.',
     feat_stats_title:'Vizuelne statistike', feat_stats_desc:'12+ grafikona: prihodi, top klijenti, najopterećeniji dani, prosečna vrednost usluge.',
     feat_backup_title:'Backup i obnavljanje', feat_backup_desc:'Izvezite sve podatke u fajl i obnovite ih na bilo kom uređaju. Aplikacija vas podseti kada je vreme.',
@@ -767,6 +777,8 @@ const T = {
     feat_sms_title:'SMS-Bestätigung', feat_sms_desc:'Terminbestätigung per SMS mit einem Tipp senden.',
     feat_pdf_title:'PDF & Teilen', feat_pdf_desc:'PDF-Servicebeleg erstellen und per E-Mail oder Druck teilen.',
     feat_lang_title:'10 Sprachen', feat_lang_desc:'Englisch, Serbisch, Deutsch, Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Polnisch, Kroatisch.',
+    feat_currency_title:'100 Währungen', feat_currency_desc:'Währung aus hundert auswählen oder eine eigene eingeben. Jeder Eintrag behält seine Währung, Summen werden nie vermischt.',
+    cmp_currency:'Währung je Eintrag gespeichert',
     feat_invoice_title:'Premium-Eingabemodus', feat_invoice_desc:'Positionen mit Menge, Einzelpreis und automatischer MwSt-Berechnung.',
     feat_stats_title:'Visuelle Statistiken', feat_stats_desc:'12+ Diagramme: Umsatztrends, Top-Kunden, stärkste Tage und mehr.',
     feat_backup_title:'Backup & Wiederherstellung', feat_backup_desc:'Alle Daten exportieren und auf jedem Gerät wiederherstellen. Die App erinnert Sie, wenn es Zeit dafür ist.',
@@ -801,6 +813,8 @@ const T = {
     feat_sms_title:'Confirmation SMS', feat_sms_desc:'Envoyez une confirmation de rendez-vous par SMS en un tap.',
     feat_pdf_title:'PDF & Partage', feat_pdf_desc:'Générez un bon de service PDF et partagez-le.',
     feat_lang_title:'10 langues', feat_lang_desc:'Anglais, Serbe, Allemand, Français, Espagnol, Italien, Portugais, Néerlandais, Polonais, Croate.',
+    feat_currency_title:'100 devises', feat_currency_desc:'Choisissez votre devise parmi cent, ou saisissez la vôtre. Chaque saisie conserve sa devise, les totaux ne sont jamais mélangés.',
+    cmp_currency:'Devise enregistrée par saisie',
     feat_invoice_title:'Mode saisie Premium', feat_invoice_desc:'Lignes avec quantité, prix unitaire et TVA automatique.',
     feat_stats_title:'Statistiques visuelles', feat_stats_desc:'12+ graphiques : tendances de revenus, top clients, jours de pointe.',
     feat_backup_title:'Sauvegarde & Restauration', feat_backup_desc:'Exportez vos données et restaurez-les sur n’importe quel appareil. L’application vous rappelle quand il est temps.',
@@ -835,6 +849,8 @@ const T = {
     feat_sms_title:'Confirmación SMS', feat_sms_desc:'Envía confirmación de cita por SMS con un toque.',
     feat_pdf_title:'PDF y Compartir', feat_pdf_desc:'Genera un PDF del servicio y compártelo por email o imprime.',
     feat_lang_title:'10 idiomas', feat_lang_desc:'Inglés, Serbio, Alemán, Francés, Español, Italiano, Portugués, Holandés, Polaco, Croata.',
+    feat_currency_title:'100 monedas', feat_currency_desc:'Elija su moneda entre cien, o escriba la suya. Cada registro conserva su moneda, así los totales nunca se mezclan.',
+    cmp_currency:'Moneda guardada en cada registro',
     feat_invoice_title:'Modo entrada Premium', feat_invoice_desc:'Líneas con cantidad, precio unitario e IVA automático.',
     feat_stats_title:'Estadísticas visuales', feat_stats_desc:'12+ gráficos: tendencias de ingresos, mejores clientes y más.',
     feat_backup_title:'Copia y Restauración', feat_backup_desc:'Exporta tus datos y restáuralos en cualquier dispositivo. La app te avisa cuando llega el momento.',
@@ -869,6 +885,8 @@ const T = {
     feat_sms_title:'Conferma SMS', feat_sms_desc:"Invia conferma appuntamento via SMS con un tocco.",
     feat_pdf_title:'PDF e Condivisione', feat_pdf_desc:'Genera PDF del servizio e condividilo via email o stampa.',
     feat_lang_title:'10 lingue', feat_lang_desc:'Inglese, Serbo, Tedesco, Francese, Spagnolo, Italiano, Portoghese, Olandese, Polacco, Croato.',
+    feat_currency_title:'100 valute', feat_currency_desc:'Scegli la valuta tra cento, o digita la tua. Ogni registrazione conserva la sua valuta, i totali non si mescolano mai.',
+    cmp_currency:'Valuta salvata per ogni registrazione',
     feat_invoice_title:'Modalità inserimento Premium', feat_invoice_desc:'Voci con quantità, prezzo unitario e IVA automatica.',
     feat_stats_title:'Statistiche visive', feat_stats_desc:'12+ grafici: tendenze ricavi, migliori clienti, giorni più affollati.',
     feat_backup_title:'Backup e Ripristino', feat_backup_desc:'Esporta tutti i dati e ripristinali su qualsiasi dispositivo. L’app ti ricorda quando è il momento.',
@@ -903,6 +921,8 @@ const T = {
     feat_sms_title:'Confirmação SMS', feat_sms_desc:'Envie confirmação de agendamento por SMS com um toque.',
     feat_pdf_title:'PDF e Compartilhar', feat_pdf_desc:'Gere PDF do serviço e compartilhe por e-mail ou imprima.',
     feat_lang_title:'10 idiomas', feat_lang_desc:'Inglês, Sérvio, Alemão, Francês, Espanhol, Italiano, Português, Holandês, Polonês, Croata.',
+    feat_currency_title:'100 moedas', feat_currency_desc:'Escolha a sua moeda entre cem, ou escreva a sua. Cada registo mantém a sua moeda, pelo que os totais nunca se misturam.',
+    cmp_currency:'Moeda guardada em cada registo',
     feat_invoice_title:'Modo entrada Premium', feat_invoice_desc:'Itens com quantidade, preço unitário e cálculo automático de IVA.',
     feat_stats_title:'Estatísticas visuais', feat_stats_desc:'12+ gráficos: tendências de receita, melhores clientes e mais.',
     feat_backup_title:'Backup e Restauração', feat_backup_desc:'Exporte seus dados e restaure-os em qualquer dispositivo. O app lembra você quando chega a hora.',
@@ -937,6 +957,8 @@ const T = {
     feat_sms_title:'SMS-bevestiging', feat_sms_desc:'Stuur afspraakbevestiging per SMS met één tik.',
     feat_pdf_title:'PDF & Delen', feat_pdf_desc:'Genereer een PDF en deel het via e-mail of afdrukken.',
     feat_lang_title:'10 talen', feat_lang_desc:'Engels, Servisch, Duits, Frans, Spaans, Italiaans, Portugees, Nederlands, Pools, Kroatisch.',
+    feat_currency_title:'100 valuta\'s', feat_currency_desc:'Kies je valuta uit honderd, of typ je eigen. Elke invoer houdt zijn eigen valuta, dus totalen worden nooit vermengd.',
+    cmp_currency:'Valuta per invoer opgeslagen',
     feat_invoice_title:'Premium invoermodus', feat_invoice_desc:'Regels met hoeveelheid, stukprijs en automatische btw-berekening.',
     feat_stats_title:'Visuele statistieken', feat_stats_desc:'12+ grafieken: omzettrends, topklanten, drukste dagen en meer.',
     feat_backup_title:'Backup & Herstel', feat_backup_desc:'Exporteer uw gegevens en herstel ze op elk apparaat. De app herinnert u eraan wanneer het tijd is.',
@@ -971,6 +993,8 @@ const T = {
     feat_sms_title:'Potwierdzenie SMS', feat_sms_desc:'Wyślij potwierdzenie terminu SMS jednym dotknięciem.',
     feat_pdf_title:'PDF i Udostępnianie', feat_pdf_desc:'Generuj PDF zlecenia i udostępniaj przez email lub drukuj.',
     feat_lang_title:'10 języków', feat_lang_desc:'Angielski, Serbski, Niemiecki, Francuski, Hiszpański, Włoski, Portugalski, Holenderski, Polski, Chorwacki.',
+    feat_currency_title:'100 walut', feat_currency_desc:'Wybierz walutę ze stu lub wpisz własną. Każdy wpis zachowuje walutę, w której powstał, więc sumy nigdy się nie mieszają.',
+    cmp_currency:'Waluta zapisana przy każdym wpisie',
     feat_invoice_title:'Tryb Premium', feat_invoice_desc:'Pozycje z ilością, ceną jednostkową i automatycznym VAT.',
     feat_stats_title:'Statystyki wizualne', feat_stats_desc:'12+ wykresów: trendy przychodów, top klienci, najętsze dni.',
     feat_backup_title:'Kopia zapasowa i przywrócenie', feat_backup_desc:'Eksportuj dane i przywróć je na dowolnym urządzeniu. Aplikacja przypomni, gdy nadejdzie czas.',
@@ -1005,6 +1029,8 @@ const T = {
     feat_sms_title:'SMS potvrda', feat_sms_desc:'Pošaljite SMS potvrdu termina klijentu jednim dodirom.',
     feat_pdf_title:'PDF i dijeljenje', feat_pdf_desc:'Generirajte PDF radnog naloga i podijelite ga.',
     feat_lang_title:'10 jezika', feat_lang_desc:'Srpski, engleski, njemački, francuski, španjolski, talijanski, portugalski, nizozemski, poljski, hrvatski.',
+    feat_currency_title:'Sto valuta', feat_currency_desc:'Odaberite valutu s popisa od sto, ili upišite svoju. Svaki unos pamti valutu u kojoj je nastao, pa se zbrojevi nikad ne miješaju.',
+    cmp_currency:'Valuta se pamti uz svaki unos',
     feat_invoice_title:'Premium unos', feat_invoice_desc:'Stavke s količinom, jediničnom cijenom i automatskim PDV-om.',
     feat_stats_title:'Vizualne statistike', feat_stats_desc:'12+ grafikona: prihodi, top klijenti, najopterećeniji dani.',
     feat_backup_title:'Backup i obnova', feat_backup_desc:'Izvezite sve podatke i obnovite ih na bilo kojem uređaju. Aplikacija vas podsjeti kada je vrijeme.',

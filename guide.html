@@ -296,7 +296,7 @@
 
   <!-- CONTENT -->
   <main id="guide-content">
-    <div class="guide-section open" id="s1" data-section="getting started language account company workstations working hours holidays hints">
+    <div class="guide-section open" id="s1" data-section="getting started language account company workstations working hours holidays hints currency">
       <button class="section-header-btn" onclick="toggleSection(this)">
         <div class="section-title-row">
           <span class="section-icon">🚀</span>
@@ -310,8 +310,8 @@
         </div>
         <div class="clearfix">
           <div class="item">
-            <div class="item-header"><span class="item-num">1</span><span class="item-title"><span data-i18n="helpSec1I1Title">Language Setup</span></span></div>
-            <div class="item-body" data-i18n="helpSec1I1Body">On first launch, select your preferred language. You can also change the language later in Settings.</div>
+            <div class="item-header"><span class="item-num">1</span><span class="item-title"><span data-i18n="helpSec1I1Title">Language and Currency Setup</span></span></div>
+            <div class="item-body" data-i18n="helpSec1I1Body">On first launch, select your preferred language and the currency your amounts are kept in. The currency is suggested from your device region. Both can be changed later in Settings.</div>
           </div>
           <div class="item">
             <div class="item-header"><span class="item-num">2</span><span class="item-title"><span data-i18n="helpSec1I2Title">Creating an Account</span></span></div>
@@ -337,7 +337,7 @@
       </div>
     </div>
 
-    <div class="guide-section" id="s2" data-section="service records tabs scheduled in progress completed cards color search filter sort period revenue">
+    <div class="guide-section" id="s2" data-section="service records tabs scheduled in progress completed cards color search filter sort period revenue currency iso code">
       <button class="section-header-btn" onclick="toggleSection(this)">
         <div class="section-title-row">
           <span class="section-icon">📋</span>
@@ -376,7 +376,11 @@
           </div>
           <div class="item">
             <div class="item-header"><span class="item-num">7</span><span class="item-title"><span data-i18n="helpSec2I7Title">Daily Revenue</span></span></div>
-            <div class="item-body" data-i18n="helpSec2I7Body">In the Completed tab each day shows the total earned that day. A service counts on the day it was finished, not the day it was booked.</div>
+            <div class="item-body" data-i18n="helpSec2I7Body">In the Completed tab each day shows the total earned that day. A service counts on the day it was finished, not the day it was booked. The total is kept per currency, and amounts in different currencies are never added together.</div>
+          </div>
+          <div class="item">
+            <div class="item-header"><span class="item-num">8</span><span class="item-title"><span data-i18n="helpSec2I8Title">Days with More Than One Currency</span></span></div>
+            <div class="item-body" data-i18n="helpSec2I8Body">When one day holds services in different currencies, each currency gets its own total, marked with its ISO code (USD, CAD...) so that currencies sharing one symbol can be told apart. If the totals do not fit on a single line, the header shows the largest one and "2 more currencies"; tapping it opens a list where every currency is named along with its countries. Nothing is converted and nothing is added up across currencies.</div>
           </div>
         </div>
       </div>
@@ -596,7 +600,7 @@
       </div>
     </div>
 
-    <div class="guide-section" id="s9" data-section="statistics premium charts revenue clients trend busiest day average months without revenue">
+    <div class="guide-section" id="s9" data-section="statistics premium charts revenue clients trend busiest day average months without revenue currency picker iso">
       <button class="section-header-btn" onclick="toggleSection(this)">
         <div class="section-title-row">
           <span class="section-icon">📊</span>
@@ -621,11 +625,15 @@
             <div class="item-header"><span class="item-num">3</span><span class="item-title"><span data-i18n="helpSec9I3Title">Months Without Revenue</span></span></div>
             <div class="item-body" data-i18n="helpSec9I3Body">The yearly chart lists only the months that actually earned something — a month with no completed service is left out instead of showing a dash. The total above the chart still covers the whole year.</div>
           </div>
+          <div class="item">
+            <div class="item-header"><span class="item-num">4</span><span class="item-title"><span data-i18n="helpSec9I4Title">Currency Picker</span></span></div>
+            <div class="item-body" data-i18n="helpSec9I4Body">Statistics show one currency at a time. The picker above the charts appears only when your data holds more than one currency, and every chip carries the ISO code, so four different dollars never look alike. Amounts are not converted between currencies.</div>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="guide-section" id="s10" data-section="settings company language theme backup restore premium password change account purchases recovery code ads backup reminder privacy consent usage data">
+    <div class="guide-section" id="s10" data-section="settings company language theme backup restore premium password change account purchases recovery code ads backup reminder privacy consent usage data currency amounts symbol decimals">
       <button class="section-header-btn" onclick="toggleSection(this)">
         <div class="section-title-row">
           <span class="section-icon">⚙️</span>
@@ -651,43 +659,51 @@
             <div class="item-body" data-i18n="helpSec10I2Body">10 languages available. Choose between light, dark or system theme.</div>
           </div>
           <div class="item">
-            <div class="item-header"><span class="item-num">4</span><span class="item-title"><span data-i18n="helpSec10I9Title">Data Lives Only on This Phone</span></span></div>
+            <div class="item-header"><span class="item-num">4</span><span class="item-title"><span data-i18n="helpSec10I12Title">Currency and Amounts</span></span></div>
+            <div class="item-body" data-i18n="helpSec10I12Body">Settings → Currency and amounts. The list holds a hundred currencies with a search box, suggests one from your device region, and takes a symbol of your own for anything not on the list. The "Symbol before amount" switch changes the display only: 450.00 € or £450.00. The number of decimals follows the currency — the yen, the won and the forint have none.</div>
+          </div>
+          <div class="item">
+            <div class="item-header"><span class="item-num">5</span><span class="item-title"><span data-i18n="helpSec10I13Title">Changing the Currency Applies to New Entries Only</span></span></div>
+            <div class="item-body" data-i18n="helpSec10I13Body">Services already saved keep the currency they were entered in and are never converted, so totals and statistics are shown separately per currency. Before switching, check whether keeping records in more than one currency is permitted by the rules in your country.</div>
+          </div>
+          <div class="item">
+            <div class="item-header"><span class="item-num">6</span><span class="item-title"><span data-i18n="helpSec10I9Title">Data Lives Only on This Phone</span></span></div>
             <div class="item-body" data-i18n="helpSec10I9Body">After you have entered 20 services the app warns you once that ServisBook never backs up by itself — if the phone is lost, the whole history goes with it. "Back up now" takes a Premium user straight to the backup; a Free user is shown where that feature sits. "Don't show again" closes the warning for good.</div>
           </div>
           <div class="item">
-            <div class="item-header"><span class="item-num">5</span><span class="item-title"><span data-i18n="helpSec10I3Title">Data Backup (Premium)</span></span></div>
+            <div class="item-header"><span class="item-num">7</span><span class="item-title"><span data-i18n="helpSec10I3Title">Data Backup (Premium)</span></span></div>
             <div class="item-body" data-i18n="helpSec10I3Body">Create a backup of all data. The file is saved to the Downloads folder and can be used to transfer to another device.</div>
           </div>
           <div class="item">
-            <div class="item-header"><span class="item-num">6</span><span class="item-title"><span data-i18n="helpSec10I4Title">Data Restore (Premium)</span></span></div>
+            <div class="item-header"><span class="item-num">8</span><span class="item-title"><span data-i18n="helpSec10I4Title">Data Restore (Premium)</span></span></div>
             <div class="item-body" data-i18n="helpSec10I4Body">Import a previously created backup. Warning: restore replaces all existing data in the app.</div>
           </div>
           <div class="item">
-            <div class="item-header"><span class="item-num">7</span><span class="item-title"><span data-i18n="helpSec10I10Title">Backup Reminder (Premium)</span></span></div>
+            <div class="item-header"><span class="item-num">9</span><span class="item-title"><span data-i18n="helpSec10I10Title">Backup Reminder (Premium)</span></span></div>
             <div class="item-body" data-i18n="helpSec10I10Body">A bar appears at the top of the screen when services have piled up since your last backup. Tap "Back up" to create one, or "Later" to hide the bar for three days. In Settings → Data → Backup reminder pick the interval: every 7, 14, 30 or 90 days, or Never. The bar also appears once 50 new services have accumulated, whichever comes first — and never while you have added nothing new.</div>
           </div>
           <div class="item">
-            <div class="item-header"><span class="item-num">8</span><span class="item-title"><span data-i18n="siteNoAdsTitle">No Ads</span> <span class="premium-note">⭐⭐⭐⭐⭐ Premium</span></span></div>
+            <div class="item-header"><span class="item-num">10</span><span class="item-title"><span data-i18n="siteNoAdsTitle">No Ads</span> <span class="premium-note">⭐⭐⭐⭐⭐ Premium</span></span></div>
             <div class="item-body" data-i18n="siteNoAdsBody">The free plan shows banner ads. Upgrade to Premium to remove all ads from the app.</div>
           </div>
           <div class="item">
-            <div class="item-header"><span class="item-num">9</span><span class="item-title"><span data-i18n="helpSec10I5Title">Premium Plan</span></span></div>
+            <div class="item-header"><span class="item-num">11</span><span class="item-title"><span data-i18n="helpSec10I5Title">Premium Plan</span></span></div>
             <div class="item-body" data-i18n="helpSec10I5Body">Upgrade to Premium for statistics, backup, line-item service view with VAT and unlimited clients and services. If you already have Premium, Manage subscription opens it in the Play Store.</div>
           </div>
           <div class="item">
-            <div class="item-header"><span class="item-num">10</span><span class="item-title"><span data-i18n="helpSec10I6Title">Change Password</span></span></div>
+            <div class="item-header"><span class="item-num">12</span><span class="item-title"><span data-i18n="helpSec10I6Title">Change Password</span></span></div>
             <div class="item-body" data-i18n="helpSec10I6Body">In Settings tap "Change password". Enter the old and new password (minimum 4 characters).</div>
           </div>
           <div class="item">
-            <div class="item-header"><span class="item-num">11</span><span class="item-title"><span data-i18n="helpSec10I7Title">Restore Purchases</span></span></div>
+            <div class="item-header"><span class="item-num">13</span><span class="item-title"><span data-i18n="helpSec10I7Title">Restore Purchases</span></span></div>
             <div class="item-body" data-i18n="helpSec10I7Body">After reinstalling the app, or on a new phone with the same Google account, Premium comes back on its own. If it does not appear, tap Restore purchases.</div>
           </div>
           <div class="item">
-            <div class="item-header"><span class="item-num">12</span><span class="item-title"><span data-i18n="helpSec10I8Title">Recovery Code</span></span></div>
+            <div class="item-header"><span class="item-num">14</span><span class="item-title"><span data-i18n="helpSec10I8Title">Recovery Code</span></span></div>
             <div class="item-body" data-i18n="helpSec10I8Body">The recovery code is the only way back in if you forget your password. Write it down on paper or keep it in a password manager. You can view it or generate a new one under Settings → Account.</div>
           </div>
           <div class="item">
-            <div class="item-header"><span class="item-num">13</span><span class="item-title"><span data-i18n="helpSec10I11Title">Privacy</span></span></div>
+            <div class="item-header"><span class="item-num">15</span><span class="item-title"><span data-i18n="helpSec10I11Title">Privacy</span></span></div>
             <div class="item-body" data-i18n="helpSec10I11Body">Settings → About app → Privacy holds the terms of use, the privacy policy and the "Share usage data" switch. Turning that switch off stops usage statistics and crash reports alike; your clients, services and photos stay on the phone either way. In the European Economic Area, the United Kingdom and Switzerland the same screen also offers "Ad privacy settings", where you can change your ad consent at any time.</div>
           </div>
         </div>
