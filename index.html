@@ -347,6 +347,11 @@
     .footer-copy { font-size: 12px; opacity: .6; }
 
     /* RESPONSIVE */
+    /* Uzak ekran ima dvije kolone, pa pri neparnom broju kartica zadnja
+       ostaje sama — razvuče se preko oba stupca da ne izgleda zaboravljeno. */
+    @media (max-width: 599px) {
+      .features-grid > .feat-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    }
     @media (min-width: 600px) {
       .features-grid { grid-template-columns: repeat(3, 1fr); }
       .phone-frame { width: 180px; }
@@ -359,8 +364,9 @@
       .hero-cta { justify-content: flex-start; }
       .hero-desc { margin-left: 0; }
       .hero-banner { max-width: 480px; flex-shrink: 0; }
-      .features-grid { grid-template-columns: repeat(4, 1fr); }
-      .premium-grid { grid-template-columns: repeat(3, 1fr); }
+      /* Tri kolone i na najširem ekranu: besplatnih kartica je devet, pa
+         3×3 popuni svaki red. Sa četiri kolone je deveta stajala sama. */
+      .features-grid, .premium-grid { grid-template-columns: repeat(3, 1fr); }
       .phone-frame { width: 200px; }
     }
     @media (min-width: 1024px) {
